@@ -55,10 +55,10 @@ public class Explosive : MonoBehaviour
     //codigo explosion
     public void Explode()
     {
-        /*
+        
         screenShake = Camera.main.GetComponent<ScreenShake>();
-        StartCoroutine(screenShake.Shake(0.5f, 0.5f));
-        */
+        screenShake.TriggerShake(0.9f, 1.0f);
+        
         Instantiate(explosion, transform.position, Quaternion.identity);
         Instantiate(explosionAudio, transform.position, Quaternion.identity);
 
