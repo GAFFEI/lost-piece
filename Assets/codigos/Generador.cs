@@ -34,6 +34,7 @@ public class Generador : MonoBehaviour
     public Background background;
 
     public GameObject Casilla;
+    public Celebration Celeb;
 
     public bool ganar_nivel = false;
 
@@ -88,6 +89,10 @@ public class Generador : MonoBehaviour
             {
                 explosive.Soltar();
             }
+            else if (objetoSeleccionadoActual.TryGetComponent(out Clock clock))
+            {
+                clock.Soltar();
+            }
 
             objetoSeleccionadoActual = null;
         }
@@ -101,6 +106,7 @@ public class Generador : MonoBehaviour
                 T.restart = true;
             }
 
+            Celeb.ActivePS();
             aud.PlayOneShot(Fit, 0.3f);
             
             texto.text = "Puntaje:" + puntaje.ToString();
@@ -147,10 +153,14 @@ public class Generador : MonoBehaviour
             Explosive explosive = hit.GetComponent<Explosive>();
             if (explosive == null) explosive = hit.GetComponentInParent<Explosive>();
 
+            Clock clock = hit.GetComponent<Clock>();
+            if (clock == null) clock = hit.GetComponentInParent<Clock>();
+
             // Determinar el GameObject raíz arrastrable (si no tiene ninguno, ignorar)
             GameObject candidato = null;
             if (dragger != null) candidato = dragger.gameObject;
             else if (explosive != null) candidato = explosive.gameObject;
+            else if (clock != null) candidato = clock.gameObject;
 
             if (candidato == null) continue;
 
@@ -180,6 +190,10 @@ public class Generador : MonoBehaviour
             else if (mejorObjeto.TryGetComponent(out Explosive e))
             {
                 e.Agarrar();
+            }
+            else if (mejorObjeto.TryGetComponent(out Clock c))
+            {
+                c.Agarrar();
             }
         }
     }

@@ -85,7 +85,7 @@ public class Clock : MonoBehaviour
 
     }
 
-    void OnMouseDown()
+    public void Agarrar()
     {
         if(dragging == false)
         {
@@ -96,7 +96,7 @@ public class Clock : MonoBehaviour
         offset = GetMousePos() - (Vector2)transform.position;
     }
 
-    private void OnMouseUp()
+    public void Soltar()
     {
         if (dragging && collected == false)
         {
