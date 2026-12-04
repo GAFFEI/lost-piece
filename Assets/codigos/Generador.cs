@@ -31,6 +31,7 @@ public class Generador : MonoBehaviour
     public List<GameObject> Bombas;
 
     public List<GameObject> Relojes;
+    public List<GameObject> Cajas;
     public Background background;
 
     public GameObject Casilla;
@@ -48,6 +49,7 @@ public class Generador : MonoBehaviour
 
     public float ry;
     public float rx;
+    public float rb;
 
     public static int EScore;
 
@@ -156,11 +158,15 @@ public class Generador : MonoBehaviour
             Clock clock = hit.GetComponent<Clock>();
             if (clock == null) clock = hit.GetComponentInParent<Clock>();
 
+            Boxes boxes = hit.GetComponent<Boxes>();
+            if (boxes == null) boxes = hit.GetComponentInParent<Boxes>();
+
             // Determinar el GameObject raíz arrastrable (si no tiene ninguno, ignorar)
             GameObject candidato = null;
             if (dragger != null) candidato = dragger.gameObject;
             else if (explosive != null) candidato = explosive.gameObject;
             else if (clock != null) candidato = clock.gameObject;
+            else if (boxes != null) candidato = boxes.gameObject;
 
             if (candidato == null) continue;
 
@@ -194,6 +200,10 @@ public class Generador : MonoBehaviour
             else if (mejorObjeto.TryGetComponent(out Clock c))
             {
                 c.Agarrar();
+            }
+            else if (mejorObjeto.TryGetComponent(out Boxes b))
+            {
+                b.Agarrar();
             }
         }
     }
@@ -334,6 +344,7 @@ public class Generador : MonoBehaviour
             ry = Random.Range(range_spawn_y2, range_spawn_y);
             rx = Random.Range(range_spawn_x2, range_spawn_x);
             RT = Random.Range(0, 20);
+            rb = Random.Range(0, 3);
 
             if (i == 0) 
             {
@@ -365,13 +376,43 @@ public class Generador : MonoBehaviour
 
             }
 
-            GameObject objeto = Instantiate(Tipo[RT], new Vector3(rx, ry, 0), Quaternion.identity);
 
-            maxSortingOrder++;
-            AsignarSortingOrder(objeto, maxSortingOrder);
+            if (rb == 0)
+            {
+                GameObject objeto = Instantiate(Cajas[0], new Vector3(rx, ry, 0), Quaternion.identity);
+                objeto.GetComponent<Boxes>().Depositar(Tipo[RT], RT);
+
+                maxSortingOrder++;
+                AsignarSortingOrder(objeto, maxSortingOrder);
 
 
-            objetos.Add(objeto);
+                objetos.Add(objeto);
+
+            }
+            else
+            {
+
+                // GameObject objeto = Instantiate(Tipo[RT], new Vector3(rx, ry, 0), Quaternion.identity);
+                //maxSortingOrder++;
+                //AsignarSortingOrder(objeto, maxSortingOrder);
+
+
+                //objetos.Add(objeto);
+                InstaciarObj(rx,ry,RT);
+            
+            }
+
+            //aqui poner una caja encima
+
+            //if(rb == 0)
+            //{
+            //    GameObject caja = Instantiate(Cajas[0], new Vector3(rx, ry, 0), Quaternion.identity);
+            //    caja.GetComponent<Boxes>().Depositar(objeto.GetComponent<Dragger>());
+            //    AsignarSortingOrder(caja, maxSortingOrder++);
+            //}
+
+
+
         }
 
         GenerarExplosivos();
@@ -397,5 +438,25 @@ public class Generador : MonoBehaviour
         Destroy(Casilla);
 
     }
+
+    public void InstaciarObj(float x,float y, int t)
+    {
+
+        
+       
+        
+        GameObject objeto = Instantiate(Tipo[t], new Vector3(x, y, 0), Quaternion.identity);
+        maxSortingOrder++;
+        AsignarSortingOrder(objeto, maxSortingOrder);
+
+
+        objetos.Add(objeto);
+        
+    }
+
+
+
+
+
 
 }

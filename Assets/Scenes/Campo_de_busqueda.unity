@@ -5443,6 +5443,8 @@ MonoBehaviour:
   - {fileID: 1245577641562714623, guid: 3e11009241a1d114e8a929b0a14d0418, type: 3}
   Relojes:
   - {fileID: 1245577641562714623, guid: f310a3f1e1b0a5e4a9bf3f18d86e0631, type: 3}
+  Cajas:
+  - {fileID: 6140531152609873249, guid: ec99490a7f7f75d46a23f846c0ec000b, type: 3}
   background: {fileID: 857012627}
   Casilla: {fileID: 0}
   Celeb: {fileID: 487572301}
@@ -5455,6 +5457,7 @@ MonoBehaviour:
   puntaje: 0
   ry: 0
   rx: 0
+  rb: 0
 --- !u!4 &548495197
 Transform:
   m_ObjectHideFlags: 0
