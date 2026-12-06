@@ -794,10 +794,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Boxes
   contenido: {fileID: 0}
   T: 0
-  up: {fileID: 8051388072449537312}
-  down: {fileID: 8933877443831642219}
-  left: {fileID: 4225330232525218118}
-  right: {fileID: 6807375441789180652}
+  up: {fileID: 0}
+  down: {fileID: 0}
+  left: {fileID: 0}
+  right: {fileID: 0}
   aud2: {fileID: -5506271923929916255}
   col: {fileID: 8300000, guid: 2af7ab552e121f7408a566eff5003c91, type: 3}
   dragging: 0

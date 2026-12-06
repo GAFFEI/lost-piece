@@ -130,7 +130,29 @@ public class Clock : MonoBehaviour
             dra.impacts = true;
         }
 
-        if(collision.gameObject.tag == "direction" && impacts)
+        if (collision.gameObject.tag == "Caja" && dragging)
+        {
+
+            Boxes Bo = collision.GetComponent<Boxes>();
+            Bo.impacts = true;
+        }
+
+        if (collision.gameObject.tag == "Explosivo" && dragging)
+        {
+
+            Explosive Ex = collision.GetComponent<Explosive>();
+            Ex.impacts = true;
+        }
+
+        if (collision.gameObject.tag == "Reloj" && dragging)
+        {
+
+            Clock Cl = collision.GetComponent<Clock>();
+            Cl.impacts = true;
+        }
+
+
+        if (collision.gameObject.tag == "direction" && impacts)
         {
             if(collision.GetComponent<Phisics_obj>() != null)
             {
