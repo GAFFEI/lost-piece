@@ -16,6 +16,7 @@ TagManager:
   - Background
   - Reloj
   - R Slot
+  - Caja
   layers:
   - Default
   - TransparentFX
