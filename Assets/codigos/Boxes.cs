@@ -15,7 +15,8 @@ public class Boxes : MonoBehaviour
 
     public AudioSource aud2;
     public AudioClip col;
-
+    public AudioClip pickup;
+    public AudioClip drop;
     public Sprite openSprite;
 
     bool open = false;
@@ -59,6 +60,10 @@ public class Boxes : MonoBehaviour
 
             spriteRenderer.sprite = openSprite;
         }
+        else
+        {
+            aud2.PlayOneShot(pickup, 0.3f);
+        }
 
         dragging = true;
 
@@ -68,7 +73,7 @@ public class Boxes : MonoBehaviour
     public void Soltar()
     {
         dragging = false;
-
+        aud2.PlayOneShot(drop, 0.05f);
     }
 
     Vector2 GetMousePos()

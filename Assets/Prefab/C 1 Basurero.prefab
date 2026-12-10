@@ -800,10 +800,13 @@ MonoBehaviour:
   right: {fileID: 0}
   aud2: {fileID: -5506271923929916255}
   col: {fileID: 8300000, guid: 2af7ab552e121f7408a566eff5003c91, type: 3}
+  pickup: {fileID: 8300000, guid: fad5da98af0c3d74ba731b37dd97ca16, type: 3}
+  drop: {fileID: 8300000, guid: 55737e4b7f4af6e45afc67909c538991, type: 3}
   openSprite: {fileID: 2893837574457564, guid: c446f0d1fb719b243a561ab3b63e3177, type: 3}
   dragging: 0
   Win: 0
   impacts: 0
+  offset: {x: 0, y: 0}
   SC: 0
 --- !u!82 &-5506271923929916255
 AudioSource:

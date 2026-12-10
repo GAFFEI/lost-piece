@@ -63,7 +63,7 @@ public class Clock : MonoBehaviour
             aud2.PlayOneShot(pickup, 0.3f);
         }
         dragging = true;
-        spriteRenderer.sortingOrder = 1;
+        
         offset = GetMousePos() - (Vector2)transform.position;
     }
 

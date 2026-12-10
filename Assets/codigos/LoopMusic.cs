@@ -26,7 +26,7 @@ public class LoopMusic : MonoBehaviour
 
 
 
-        if(generador.nivel >= 20 && changed == false)
+        if(generador.nivel >= 50 && changed == false)
         {
             
             source.clip = M2;
