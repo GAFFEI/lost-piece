@@ -15,11 +15,15 @@ public class Boxes : MonoBehaviour
 
     public AudioSource aud2;
     public AudioClip col;
-    
+
+    public Sprite openSprite;
+
+    bool open = false;
 
     public bool dragging = false;
     public bool Win = false;
     public bool impacts = false;
+    public Vector2 offset;
 
     public bool SC = false;
 
@@ -39,13 +43,37 @@ public class Boxes : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (!dragging) return;
+
+        var mousepos = GetMousePos();
+        transform.position = mousepos - offset;
     }
 
     public void Agarrar()
     {
-        generador.InstaciarObj(transform.position.x,transform.position.y,T);
-        Destroy(gameObject);
+        if(open == false)
+        {
+            generador.InstaciarObj(transform.position.x, transform.position.y, T);
+
+            open = true;
+
+            spriteRenderer.sprite = openSprite;
+        }
+
+        dragging = true;
+
+        offset = GetMousePos() - (Vector2)transform.position;
+    }
+
+    public void Soltar()
+    {
+        dragging = false;
+
+    }
+
+    Vector2 GetMousePos()
+    {
+        return Camera.main.ScreenToWorldPoint(Input.mousePosition);
     }
 
     public void Depositar(GameObject d, int t)

@@ -95,8 +95,12 @@ public class Generador : MonoBehaviour
             {
                 clock.Soltar();
             }
+            else if(objetoSeleccionadoActual.TryGetComponent(out Boxes box))
+            {
+                box.Soltar();
+            }
 
-            objetoSeleccionadoActual = null;
+                objetoSeleccionadoActual = null;
         }
 
 
@@ -294,13 +298,13 @@ public class Generador : MonoBehaviour
     {
        
 
-        if ((nivel > 10) || true)
+        if ((nivel > 10))
         {
-            for (int i = 0; (i <= (nivel / 10) )|| (i < 2); i++)
+            for (int i = 0; (i <= (nivel / 6) ); i++)
             {
                 ry = Random.Range(range_spawn_y2, range_spawn_y);
                 rx = Random.Range(range_spawn_x2, range_spawn_x);
-                RT = Random.Range(0, 2);
+                RT = Random.Range(0, 3);
 
 
                 GameObject objeto = Instantiate(Bombas[RT], new Vector3(rx, ry, 0), Quaternion.identity);
@@ -316,13 +320,13 @@ public class Generador : MonoBehaviour
 
     public void GenerarRelojes()
     {
-        if ((nivel > 10) || true)
+        if ((nivel > 12))
         {
-            for (int i = 0; (i <= (nivel / 10)) || (i < 2); i++)
+            for (int i = 0; (i <= (nivel / 10)); i++)
             {
                 ry = Random.Range(range_spawn_y2, range_spawn_y);
                 rx = Random.Range(range_spawn_x2, range_spawn_x);
-                RT = Random.Range(0, 1);
+                RT = Random.Range(0, 3);
 
 
                 GameObject objeto = Instantiate(Relojes[RT], new Vector3(rx, ry, 0), Quaternion.identity);
@@ -337,13 +341,14 @@ public class Generador : MonoBehaviour
 
         maxSortingOrder = 0;
 
-        for (int i = 0; i < 10 + nivel; i++)
+        //generacion de objetos regulares con cantidad dependiendo de nivel
+        for (int i = 0; i < 10 + (nivel * 1.2); i++)
         {
 
 
             ry = Random.Range(range_spawn_y2, range_spawn_y);
             rx = Random.Range(range_spawn_x2, range_spawn_x);
-            RT = Random.Range(0, 20);
+            RT = Random.Range(0, 23);
             rb = Random.Range(0, 3);
 
             if (i == 0) 
@@ -379,7 +384,9 @@ public class Generador : MonoBehaviour
 
             if (rb == 0)
             {
-                GameObject objeto = Instantiate(Cajas[0], new Vector3(rx, ry, 0), Quaternion.identity);
+                int ranBox = Random.Range(0, 3);
+
+                GameObject objeto = Instantiate(Cajas[ranBox], new Vector3(rx, ry, 0), Quaternion.identity);
                 objeto.GetComponent<Boxes>().Depositar(Tipo[RT], RT);
 
                 maxSortingOrder++;

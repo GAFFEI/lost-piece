@@ -17,6 +17,7 @@ public class Clock : MonoBehaviour
     SpriteRenderer spriteRenderer;
     Rigidbody2D rigidbody2D;
 
+    public RectTransform timeBar;
 
     public Phisics_obj up;
     public Phisics_obj down;

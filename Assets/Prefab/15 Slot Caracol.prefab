@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4839030133486520387}
   - component: {fileID: 5724696023863604016}
   m_Layer: 0
-  m_Name: 15 Slot Caracol 1
+  m_Name: 15 Slot Caracol
   m_TagString: Casilla
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

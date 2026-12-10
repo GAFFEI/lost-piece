@@ -14,14 +14,14 @@ public class Timebar : MonoBehaviour
     public bool restart = false;
     public bool End = false;
 
-    public int timeToAdd = 20;
+    public int timeToAdd = 10;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        maxtime = 100;
-        tiempo = 100;
+        maxtime = 60;
+        tiempo = 60;
     }
 
     // Update is called once per frame
@@ -59,9 +59,9 @@ public class Timebar : MonoBehaviour
     public void restore()
     {
 
-        if(maxtime > 50)
+        if(maxtime > 15)
         {
-            maxtime = maxtime - 1;
+            maxtime = maxtime - 2;
         }
         
 

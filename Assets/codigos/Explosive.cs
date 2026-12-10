@@ -20,7 +20,6 @@ public class Explosive : MonoBehaviour
 
 
     public bool dragging = false;
-    public bool Win = false;
     public bool impacts = false;
     public Vector2 offset;
     SpriteRenderer spriteRenderer;
@@ -57,7 +56,7 @@ public class Explosive : MonoBehaviour
     {
         
         screenShake = Camera.main.GetComponent<ScreenShake>();
-        screenShake.TriggerShake(0.9f, 1.0f);
+        screenShake.TriggerShake(0.2f, 1.0f);
         
         Instantiate(explosion, transform.position, Quaternion.identity);
         Instantiate(explosionAudio, transform.position, Quaternion.identity);
@@ -79,8 +78,6 @@ public class Explosive : MonoBehaviour
     {
         //codigo para activacion de temporizador
         if (active && !(isTimerRunning)) {
-            Debug.Log("Objeto activado: " );
-
 
             isTimerRunning = true;
             StartCoroutine(Timer());
@@ -115,15 +112,6 @@ public class Explosive : MonoBehaviour
     public void Soltar()
     {
         dragging = false;
-        if (Win)
-        {
-            Debug.Log("Ganaste");
-            if (generador != null)
-            {
-                generador.ganar_nivel = true;
-            }
-
-        }
 
     }
 
@@ -205,7 +193,6 @@ public class Explosive : MonoBehaviour
     private void OnTriggerExit2D(Collider2D collision)
     {
         rigidbody2D.linearVelocity = Vector2.zero;
-        Win = false;
         impacts = false;
     }
 
