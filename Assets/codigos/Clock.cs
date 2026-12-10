@@ -52,37 +52,7 @@ public class Clock : MonoBehaviour
 
 
 
-        if (Input.GetMouseButtonDown(0))
-        {
-            Vector2 mousePos = Camera.main.ScreenToWorldPoint(
-                Input.mousePosition
-            );
-
-            Collider2D[] hits = Physics2D.OverlapPointAll(mousePos);
-
-            if (hits.Length > 0)
-            {
-                Collider2D topObject = hits
-                    .OrderByDescending(hit =>
-                    {
-                        SpriteRenderer sr =
-                            hit.GetComponent<SpriteRenderer>();
-
-                        if (sr == null)
-                            sr = hit.GetComponentInParent<SpriteRenderer>();
-
-                        return sr != null ? sr.sortingOrder : 0;
-                    })
-                    .First();
-
-                Debug.Log("Objeto seleccionado: " +
-                          topObject.gameObject.name);
-            }
-        }
-
-
-
-
+      
 
     }
 
